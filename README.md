@@ -1,115 +1,206 @@
-# Sistem Pengelolaan Laundry (UAS Pemrograman Berorientasi Objek)
+# UAS Pemrograman Berorientasi Objek — Sistem Pengelolaan Laundry (Bening Laundry)
 
-Aplikasi desktop kasir dan manajemen pesanan laundry sederhana berbasis Java Swing dan database SQLite. Dibuat dengan struktur kode yang ringkas, bersih, dan mudah dipahami oleh pemula.
-
----
-
-## Penerapan 4 Pilar Konsep PBO (OOP)
-
-Program ini menerapkan 4 pilar utama Object-Oriented Programming secara terstruktur:
-
-1. **Abstraction (Abstraksi)**
-   * Diterapkan pada kelas abstrak `abstract class LayananLaundry`.
-   * Berfungsi sebagai *blueprint* (cetak biru) umum yang mewajibkan setiap jenis layanan menentukan tarifnya sendiri melalui method abstrak `public abstract double tarifSatuan()`.
-
-2. **Inheritance (Pewarisan)**
-   * Diterapkan pada kelas anak `LaundryKiloan` dan `LaundrySatuan` yang mewarisi sifat dari kelas induk:
-     ```java
-     class LaundryKiloan extends LayananLaundry
-     class LaundrySatuan extends LayananLaundry
-     ```
-
-3. **Polymorphism (Polimorfisme)**
-   * **Method Overriding:** Kelas `LaundryKiloan` dan `LaundrySatuan` mengimplementasikan logika penentuan tarif yang berbeda melalui `@Override public double tarifSatuan()`.
-   * **Dynamic Binding:** Objek layanan dipanggil secara polimorfis melalui tipe referensi induk `LayananLaundry` untuk menghitung total biaya secara otomatis.
-
-4. **Encapsulation (Enkapsulasi)**
-   * Variabel data dilindungi menggunakan *access modifier* `private` dan `protected` agar tidak dapat dimodifikasi sembarangan dari luar kelas.
+Aplikasi desktop kasir dan manajemen pesanan laundry berbasis **Java Swing** dan **SQLite (JDBC)**, dibuat untuk memenuhi tugas Ujian Akhir Semester mata kuliah Pemrograman Berorientasi Objek (SYS61516).
 
 ---
 
-## Fitur Aplikasi
+## Identitas Kelompok
 
-* **Pencatatan Pesanan:** Input nama pelanggan, nomor telepon, jenis layanan (Kiloan / Satuan), pilihan item, dan berat/jumlah.
-* **Perhitungan Otomatis:** Menghitung tarif satuan dan total estimasi harga secara *real-time*.
-* **Format ID Rapi:** ID pesanan otomatis berformat formal (`LND-001`, `LND-002`, dst.).
-* **Format Nominal Bersih:** Angka tarif dan total menggunakan bilangan bulat murni (tanpa angka desimal/koma yang mengganggu).
-* **Update Status Langsung di Tabel:** Status pesanan (*Belum Diproses*, *Proses*, *Selesai*) dapat diubah langsung hanya dengan 1 klik pada tabel data dan langsung tersimpan ke database SQLite.
-* **Hapus & Reset Form:** Fitur menghapus data pesanan dan membersihkan form input.
+| No | Nama | NIM | Kelas |
+|----|------|-----|-------|
+| 1 | Fajar Raihan Hanafi | 2510631250031 | 3A |
+| 2 | Muhamad Irfan Zainudin | 2510631250070 | 3A |
 
----
-
-## Tampilan Antarmuka (UI Modern)
-
-Tampilan diperbarui dengan gaya *flat design* modern **tanpa library tambahan** (murni Swing + tema Nimbus):
-
-* **Header Gradien:** Banner biru-teal dengan judul aplikasi dan dekorasi gelembung sabun.
-* **Kartu Statistik (Dashboard):** 4 kartu di bawah header yang ter-update otomatis dari database: *Total Pesanan*, *Sedang Proses*, *Selesai*, dan *Pendapatan (Selesai)*.
-* **Tombol Modern:** Tombol bersudut membulat dengan warna berbeda sesuai fungsi (tambah = teal, hapus = kuning, dll.) serta efek *hover* dan *klik*. Tombol `Enter` pada keyboard juga berfungsi sebagai tombol "Tambah Pesanan".
-* **Tabel Zebra:** Baris data berselang-seling putih/abu-abu muda, header tabel berwarna teal gelap, dan baris terpilih berwarna teal muda.
-* **Lencana Status Berwarna:** Kolom status tampil sebagai *badge* pil berwarna (kuning = *Belum Diproses*, biru = *Proses*, hijau = *Selesai*).
-* **Format Rupiah Rapi:** Nominal dengan pemisah ribuan, contoh: `Rp 7.000`.
-* **Format Tanggal:** Kolom tanggal ditampilkan dalam format `dd-MM-yyyy`.
-* **Tabel Lebar Menyesuaikan Isi:** Lebar tiap kolom diukur dari teks terpanjang yang benar-benar ada (memakai renderer aslinya), lalu dipampatkan otomatis saat jendela diperkecil sehingga kolom *Tanggal* tidak pernah terdorong keluar layar. Teks yang belum muat bisa dibaca lewat *tooltip*.
-* **Font Segoe UI:** Tampilan teks lebih modern dan mudah dibaca.
+**Mata Kuliah:** Pemrograman Berorientasi Objek (SYS61516)
+**Dosen Pengampu:** Taufik Ridwan, M.T.
+**Program Studi:** S1 Sistem Informasi — Universitas Singaperbangsa Karawang
 
 ---
 
-## Integrasi WhatsApp (opsional)
+## Tema Proyek
 
-Aplikasi bisa mengirim pesan ke pelanggan lewat nomor WhatsApp toko yang terpisah
-dari nomor pribadi. Dua pemicu:
+**Sistem Pengelolaan Laundry Kiloan & Satuan** (pilihan tema nomor 6 pada ketentuan UAS).
 
-1. **Notifikasi selesai** — otomatis saat status pesanan diubah menjadi *Selesai*.
-   Pelanggan menerima teks: cucian sudah selesai dan siap diambil.
-2. **Kirim Struk** — tombol yang muncul saat satu pesanan dipilih. Pelanggan
-   menerima invoice PDF bernama `Invoice Laundry - <Nama Pelanggan>.pdf`.
+Bening Laundry mencatat pesanan pelanggan, menghitung tarif dan total biaya secara otomatis, menyimpan data ke basis data SQLite, menampilkan daftar pesanan yang dapat dicari dan disaring, serta memberi perkiraan tanggal selesai yang melewati hari Minggu.
 
-Nomor pelanggan diisi dengan format `08xx`; sistem mengubahnya ke `628xx`
-secara otomatis. Nomor yang tidak valid tidak akan dikirim.
+---
 
-Alamat server pengirim diatur di `config.properties`:
+## Kebutuhan Sistem
+
+| Komponen | Keterangan |
+|----------|------------|
+| Bahasa | Java — **JDK 17 atau lebih baru** (pengujian dilakukan pada JDK 25.0.2) |
+| GUI | Java Swing (`javax.swing`), komponen kustom tanpa library tambahan |
+| Basis data | **SQLite** — berkas `db_laundry.db` dibuat otomatis di folder aplikasi |
+| Driver JDBC | SQLite JDBC `3.54.1.0` (`sqlite-jdbc-3.54.1.0.jar`) |
+| IDE (opsional) | Visual Studio Code / IntelliJ IDEA |
+| Pemodelan UML | PlantUML |
+| Integrasi pesan (opsional) | n8n (webhook) + Evolution API untuk notifikasi WhatsApp |
+
+---
+
+## Struktur Repositori
+
+```
+UAS-PBO-Java-3A-Kelompok-3/
+├── README.md                          Dokumentasi ini
+├── config.properties.example          Contoh konfigurasi webhook WhatsApp
+├── src/
+│   └── LaundryApp.java                Seluruh kode sumber (28 kelas + 1 enum)
+├── database/
+│   └── laundry.sql                    Skema tabel + data awal (dummy data)
+├── docs/
+│   ├── Laporan-UAS-PBO.pdf            Laporan akhir lengkap
+│   └── class-diagram.png              Class Diagram resolusi tinggi
+└── release/
+    ├── BeningLaundry.jar              Aplikasi siap jalan (runnable jar)
+    └── sqlite-jdbc-3.54.1.0.jar       Driver JDBC SQLite
+```
+
+---
+
+## Cara Menjalankan Program
+
+### Cara cepat — langsung dari folder `release/`
+
+1. Pastikan **JDK 17 atau lebih baru** sudah terpasang:
+   ```
+   java -version
+   ```
+2. Unduh repositori:
+   ```
+   git clone https://github.com/JackStore-Code/UAS-PBO-Java-3A-Kelompok-3.git
+   cd UAS-PBO-Java-3A-Kelompok-3
+   ```
+3. Masuk ke folder `release` dan jalankan aplikasi:
+   ```
+   cd release
+   java -jar BeningLaundry.jar
+   ```
+   > Bila muncul galat *driver SQLite tidak ditemukan*, jalankan dengan classpath eksplisit:
+   > ```
+   > java -cp "BeningLaundry.jar;sqlite-jdbc-3.54.1.0.jar" LaundryApp
+   > ```
+
+### Cara kompilasi dari sumber
+
+```
+javac -encoding UTF-8 -d build src/LaundryApp.java
+java -cp "build;sqlite-jdbc-3.54.1.0.jar" LaundryApp
+```
+
+### Memulihkan data awal
+
+Berkas `db_laundry.db` dibuat otomatis saat aplikasi pertama kali dijalankan. Untuk memuat data awal (dummy data) dari skrip SQL:
+
+```
+sqlite3 db_laundry.db < database/laundry.sql
+```
+
+### Mode pemeriksaan tanpa GUI
+
+Memeriksa koneksi database, tarif, perhitungan total, dan format tanggal tanpa membuka jendela:
+
+```
+java -cp "release/BeningLaundry.jar;sqlite-jdbc-3.54.1.0.jar" LaundryApp --cek
+```
+
+Keluaran yang diharapkan berakhir dengan `HASIL: OK`.
+
+### Mengaktifkan notifikasi WhatsApp (opsional)
+
+Salin `config.properties.example` menjadi `config.properties`, lalu isi alamat webhook n8n:
 
 ```
 webhook.wa=http://localhost:5678/webhook/laundry-struk
 ```
 
-Bila server pengirim tidak aktif, aplikasi tetap berjalan normal dan hanya
-menampilkan pemberitahuan singkat. Nomor pengirim tidak pernah membalas chat
-masuk, sehingga tidak mengganggu dan aman dari pembatasan WhatsApp.
+Bila server pengirim tidak aktif, aplikasi tetap berjalan normal dan hanya menampilkan pemberitahuan singkat.
 
 ---
 
-## Cara Menjalankan
+## Penerapan 4 Pilar PBO
 
-Pastikan Java (JDK 8 ke atas) sudah terpasang, lalu jalankan di folder proyek:
+Program ini menerapkan 4 pilar utama Object-Oriented Programming secara terstruktur.
 
+### 1. Abstraction (Abstraksi)
+- Diterapkan pada kelas abstrak `abstract class LayananLaundry`, sebagai *blueprint* yang mewajibkan setiap jenis layanan menentukan tarifnya sendiri melalui method abstrak `tarifSatuan()` dan `estimasiHariDefault()`.
+- Kelas utilitas `Tanggal`, `Tema`, dan `Gambar` memiliki konstruktor private sehingga tidak dapat diinstansiasi.
+
+### 2. Inheritance (Pewarisan)
+```java
+class LaundryKiloan extends LayananLaundry
+class LaundrySatuan extends LayananLaundry
 ```
-javac -encoding UTF-8 LaundryApp.java
-java LaundryApp
-```
+Pewarisan juga dipakai pada hirarki komponen tampilan: `Kartu` menjadi kelas induk bagi `KartuStatistik`, `PanelHeader`, `DialogHapus`, `Toast`, dan `TabelPesanan`.
 
-Tanpa argumen, aplikasi membuka jendela kasir seperti biasa. Untuk memeriksa
-logika tanpa membuka jendela (koneksi database, tarif, total, format tanggal):
+### 3. Polymorphism (Polimorfisme)
+- **Method Overriding:** `LaundryKiloan` dan `LaundrySatuan` mengimplementasikan `tarifSatuan()` dengan aturan berbeda.
+- **Dynamic Binding:** objek layanan dipanggil secara polimorfis melalui tipe referensi induk `LayananLaundry` pada method `buatLayanan()` dan `hitungTotal()`.
 
-```
-java -cp ".;sqlite-jdbc-3.54.1.0.jar" LaundryApp --cek
-```
+### 4. Encapsulation (Enkapsulasi)
+- Seluruh atribut kelas model bersifat `private` dan diakses melalui getter/setter.
+- Setter memvalidasi nilai: `setJumlah()` menolak nilai negatif, sehingga objek tidak pernah berada pada keadaan tidak valid.
 
-Pemeriksaan itu akan mencetak lokasi database, jumlah pesanan per status,
-pendapatan dari pesanan *Selesai*, lalu `HASIL: OK`.
+---
 
+## Fitur Aplikasi
 
-### Menyalakan sistem sekali klik
+* **Pencatatan Pesanan:** input nama pelanggan, nomor telepon, jenis layanan (Kiloan / Satuan), pilihan item, dan berat/jumlah.
+* **Perhitungan Otomatis:** menghitung tarif satuan dan total estimasi harga secara *real-time*.
+* **Format ID Rapi:** ID pesanan otomatis berformat formal (`LND-001`, `LND-002`, dst.).
+* **Update Status Langsung di Tabel:** status pesanan (*Belum Diproses*, *Proses*, *Selesai*) dapat diubah dengan satu klik dan langsung tersimpan ke database SQLite.
+* **Pencarian dan Filter:** penyaringan berdasarkan nama/kode pesanan dan status, berjalan saat mengetik.
+* **Estimasi Tanggal Selesai:** otomatis melewati hari Minggu (bukan hari kerja).
+* **Hapus & Reset Form:** menghapus data pesanan dengan dialog konfirmasi dan membersihkan form input.
+* **Notifikasi WhatsApp (opsional):** pesan otomatis saat status berubah menjadi *Selesai*, serta pengiriman struk PDF.
 
-Setelah laptop dinyalakan ulang, jalankan skrip pembantu (tidak disertakan dalam
-repositori karena memuat pengaturan khusus mesin). Skrip itu:
+### Tampilan Antarmuka
+* **Header Gradien:** banner biru-teal dengan judul aplikasi dan dekorasi gelembung sabun.
+* **Kartu Statistik (Dashboard):** 4 kartu yang ter-update otomatis dari database: *Total Pesanan*, *Sedang Proses*, *Selesai*, dan *Pendapatan (Selesai)*.
+* **Tombol Modern:** tombol bersudut membulat dengan efek *hover* dan *klik*. Tombol `Enter` pada formulir berfungsi sebagai "Tambah Pesanan".
+* **Tabel Zebra:** baris data berselang-seling putih/abu-abu muda, header tabel berwarna teal gelap.
+* **Lencana Status Berwarna:** kolom status tampil sebagai *badge* pil berwarna (kuning = *Belum Diproses*, biru = *Proses*, hijau = *Selesai*).
 
-1. menyalakan Docker Desktop bila belum jalan dan menunggu sampai siap,
-2. menyalakan seluruh layanan pendukung (`evolution_db`, `evolution_redis`,
-   `evolution_api`, `doc_generator`, `n8n`),
-3. memeriksa apakah WhatsApp toko masih terhubung,
-4. membuka aplikasi kasir.
+---
 
-Bila WhatsApp ditandai belum terhubung, aplikasi tetap jalan tetapi notifikasi
-dan invoice tidak terkirim sampai sesi WhatsApp ditautkan ulang.
+## Integrasi Basis Data (CRUD)
+
+| Operasi | Implementasi |
+|---------|--------------|
+| **Create** | Formulir GUI → `PreparedStatement` `INSERT INTO pesanan` |
+| **Read** | `SELECT * FROM pesanan ORDER BY id DESC` → ditampilkan di `JTable` melalui `ModelPesanan`, disertai pencarian dan filter status |
+| **Update** | Klik baris tabel → data dimuat ke formulir → `UPDATE pesanan SET ... WHERE id = ?` |
+| **Delete** | Tombol Hapus → dialog konfirmasi → `DELETE FROM pesanan WHERE id = ?` |
+
+Seluruh perintah SQL menggunakan `PreparedStatement`, bukan penggabungan string, untuk mencegah SQL injection.
+
+---
+
+## Dokumentasi
+
+* Laporan akhir lengkap: [`docs/Laporan-UAS-PBO.pdf`](docs/Laporan-UAS-PBO.pdf)
+* Class Diagram resolusi tinggi: [`docs/class-diagram.png`](docs/class-diagram.png)
+* Skema basis data + dummy data: [`database/laundry.sql`](database/laundry.sql)
+
+---
+
+## Integrasi WhatsApp (Opsional)
+
+Aplikasi bisa mengirim pesan ke pelanggan lewat nomor WhatsApp toko yang terpisah dari nomor pribadi. Dua pemicu:
+
+1. **Notifikasi selesai** — otomatis saat status pesanan diubah menjadi *Selesai*. Pelanggan menerima teks: cucian sudah selesai dan siap diambil.
+2. **Kirim Struk** — tombol yang muncul saat satu pesanan dipilih. Pelanggan menerima invoice PDF bernama `Invoice Laundry - <Nama Pelanggan>.pdf`.
+
+Nomor pelanggan diisi dengan format `08xx`; sistem mengubahnya ke `628xx` secara otomatis. Nomor yang tidak valid tidak akan dikirim.
+
+Nomor pengirim tidak pernah membalas chat masuk, sehingga tidak mengganggu dan aman dari pembatasan WhatsApp.
+
+---
+
+## Anggota & Pembagian Tugas
+
+| Nama | Tugas |
+|------|-------|
+| Fajar Raihan Hanafi | Perancangan class diagram dan struktur kelas, implementasi empat pilar PBO, konfigurasi koneksi JDBC, integrasi webhook, pengujian, penyusunan laporan |
+| Muhamad Irfan Zainudin | Perancangan antarmuka GUI, implementasi komponen Swing kustom, pengolahan data uji, dokumentasi repositori, pengujian |

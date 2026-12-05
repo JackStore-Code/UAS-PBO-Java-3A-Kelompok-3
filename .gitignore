@@ -35,3 +35,4 @@ config.properties
 
 # Skrip lokal untuk mesin ini (berisi path khusus laptop)
 nyalakan.bat
+_alat_dev_sementara/
